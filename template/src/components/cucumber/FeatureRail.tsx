@@ -1,8 +1,18 @@
-import { ChevronsLeft, ChevronsRight } from "@lucide/solid";
-import { type Component, createMemo, createSignal, Show } from "solid-js";
+import { BookOpen, ChevronsLeft, ChevronsRight } from "@lucide/solid";
+import { useSelector } from "@tanstack/solid-store";
+import {
+	type Component,
+	createMemo,
+	createSignal,
+	createUniqueId,
+	Show,
+} from "solid-js";
+import { inlineBackgroundAtom, setInlineBackground } from "@/atoms/rail";
 import { ActiveExampleSection } from "@/components/cucumber/ActiveExampleSection";
 import { OutlineNav } from "@/components/cucumber/OutlineNav";
+import { SectionLabel } from "@/components/shared/SectionLabel";
 import { EdgeResizer } from "@/components/sidebar/EdgeResizer";
+import { Switch } from "@/components/ui/switch";
 import { RAIL_WIDTH_STORAGE_KEY } from "@/constants/storage/rail";
 import { type ExampleRowKey, resolveExampleVars } from "@/functions/examples";
 import { isScenarioOutline } from "@/functions/scenario";
@@ -46,6 +56,8 @@ type FeatureRailProps = {
  * Open/closed lives in a cookie, width in localStorage.
  */
 export const FeatureRail: Component<FeatureRailProps> = (props) => {
+	const inlineBackground = useSelector(inlineBackgroundAtom);
+	const inlineBackgroundId = createUniqueId();
 	const [open, setOpen] = createSignal(readOpen());
 	const [width, setWidth] = createSignal(readWidth());
 
@@ -85,28 +97,49 @@ export const FeatureRail: Component<FeatureRailProps> = (props) => {
 			<Show when={open()}>
 				<aside
 					aria-label="Outline"
-					class="flex h-full flex-col gap-4 overflow-y-auto border-l border-border bg-sidebar px-5 py-8"
+					class="flex h-full flex-col border-l border-border bg-sidebar"
 				>
-					<Show when={outline()}>
-						{(scenario) => (
-							<>
-								<ActiveExampleSection
-									outline={scenario()}
-									vars={vars}
-									activeExample={props.activeExample}
-									onSelectExample={props.onSelectExample}
-								/>
-								<div class="h-px bg-border" />
-							</>
-						)}
-					</Show>
+					<div class="flex flex-1 flex-col gap-4 overflow-y-auto px-5 pt-8 pb-4">
+						<Show when={outline()}>
+							{(scenario) => (
+								<>
+									<ActiveExampleSection
+										outline={scenario()}
+										vars={vars}
+										activeExample={props.activeExample}
+										onSelectExample={props.onSelectExample}
+									/>
+									<div class="h-px bg-border" />
+								</>
+							)}
+						</Show>
 
-					<OutlineNav
-						scenarios={props.scenarios}
-						activeScenario={props.activeScenario}
-						vars={vars}
-						onSelectScenario={props.onSelectScenario}
-					/>
+						<OutlineNav
+							scenarios={props.scenarios}
+							activeScenario={props.activeScenario}
+							vars={vars}
+							onSelectScenario={props.onSelectScenario}
+						/>
+					</div>
+
+					<section class="flex shrink-0 flex-col gap-2.5 border-t border-border bg-sidebar px-5 pt-3.5 pb-5">
+						<SectionLabel>Settings</SectionLabel>
+						<div class="flex items-center gap-2">
+							<label
+								for={inlineBackgroundId}
+								class="flex flex-1 cursor-pointer items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground select-none"
+							>
+								<BookOpen class="size-3 shrink-0" />
+								<span>Inline background</span>
+							</label>
+							<Switch
+								id={inlineBackgroundId}
+								checked={inlineBackground()}
+								onCheckedChange={setInlineBackground}
+								class="cursor-pointer"
+							/>
+						</div>
+					</section>
 				</aside>
 
 				<EdgeResizer

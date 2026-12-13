@@ -9,10 +9,12 @@ import { ScenarioCard } from "@/components/cucumber/ScenarioCard";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { Button } from "@/components/ui/button";
 import type { ExampleRowKey } from "@/functions/examples";
-import type { Scenario } from "@/schemas/data";
+import type { Background, Scenario } from "@/schemas/data";
 
 type ScenariosSectionProps = {
 	scenarios: Scenario[];
+	/** Effective background to inline into each scenario card, when enabled. */
+	background?: Background;
 	/** Collapsed scenario indexes (0-based). */
 	collapsed: ReadonlySet<number>;
 	onToggle: (index: number) => void;
@@ -73,6 +75,7 @@ export const ScenariosSection: Component<ScenariosSectionProps> = (props) => {
 					{(scenario, index) => (
 						<ScenarioCard
 							scenario={scenario}
+							background={props.background}
 							index={index()}
 							active={props.activeScenario() === index() + 1}
 							collapsed={props.collapsed.has(index())}

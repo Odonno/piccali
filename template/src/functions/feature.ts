@@ -1,5 +1,5 @@
 import { slugify } from "@/lib/utils";
-import type { Feature, FolderNode, Rule } from "@/schemas/data";
+import type { Background, Feature, FolderNode, Rule } from "@/schemas/data";
 import type { FeaturePath, SelectedFeature } from "@/types/navigation";
 
 export const ruleHasWarnings = (
@@ -38,6 +38,26 @@ export const folderTotalScenarioCount = (folder: FolderNode): number => {
 
 export const featureLabel = (feature: Feature): string =>
 	feature.name || feature.keyword;
+
+/**
+ * Effective background for a feature or rule page.
+ * A rule inherits the feature's background before its own; returns undefined when there are no steps.
+ */
+export const resolveBackground = (
+	feature: Feature,
+	rule?: Rule,
+): Background | undefined => {
+	const featureBg = feature.background;
+	const ruleBg = rule?.background;
+	const steps = [...(featureBg?.steps ?? []), ...(ruleBg?.steps ?? [])];
+	if (steps.length === 0) return undefined;
+	return {
+		keyword:
+			(ruleBg?.steps.length ? ruleBg.keyword : featureBg?.keyword) ??
+			"Background",
+		steps,
+	};
+};
 
 /**
  * Sibling-aware URL slug: `slugify(label)`, plus `-<id>` when another sibling

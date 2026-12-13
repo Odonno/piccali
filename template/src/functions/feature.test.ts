@@ -1,10 +1,11 @@
 import { describe, expect, test } from "vitest";
-import type { Feature, FolderNode } from "@/schemas/data";
+import type { Feature, FolderNode, Step } from "@/schemas/data";
 import {
 	buildCrumbs,
 	buildFeatureUrl,
 	buildFolderUrl,
 	buildRuleUrl,
+	resolveBackground,
 	resolveFeatureBySlug,
 	resolveFolderBySlug,
 	resolveRuleBySlug,
@@ -200,5 +201,63 @@ describe("breadcrumbs", () => {
 			{ label: "DisplayResults", href: "/features/features/displayresults" },
 			{ label: "Contract filtering by category" },
 		]);
+	});
+});
+
+describe("resolveBackground", () => {
+	const step = (id: string, text: string): Step => ({
+		id,
+		keyword: "Given ",
+		type: "Given",
+		text,
+	});
+
+	test("returns the feature background on a feature page, or undefined when empty", () => {
+		const fStep = step("s1", "feature setup");
+		const withBg: Feature = {
+			...feature("Paging", "f1"),
+			background: { keyword: "Contexte", steps: [fStep] },
+		};
+		expect(resolveBackground(withBg)).toEqual({
+			keyword: "Contexte",
+			steps: [fStep],
+		});
+		expect(resolveBackground(feature("Empty", "f2"))).toBeUndefined();
+		expect(
+			resolveBackground({
+				...feature("NoSteps", "f3"),
+				background: { keyword: "Background", steps: [] },
+			}),
+		).toBeUndefined();
+	});
+
+	test("rule pages inherit the feature background before their own background", () => {
+		const fStep = step("s1", "feature setup");
+		const rStep = step("s2", "rule setup");
+		const ruleWithoutBg = { id: "r1", keyword: "Rule", name: "R1" };
+		const ruleWithBg = {
+			id: "r2",
+			keyword: "Rule",
+			name: "R2",
+			background: { keyword: "Contexte", steps: [rStep] },
+		};
+		const feat: Feature = {
+			...feature("Contracts", "f1"),
+			background: { keyword: "Contexte", steps: [fStep] },
+			rules: [ruleWithoutBg, ruleWithBg],
+		};
+
+		expect(resolveBackground(feat, ruleWithoutBg)).toEqual({
+			keyword: "Contexte",
+			steps: [fStep],
+		});
+		expect(resolveBackground(feat, ruleWithBg)).toEqual({
+			keyword: "Contexte",
+			steps: [fStep, rStep],
+		});
+		expect(resolveBackground(feature("Bare", "f2"), ruleWithBg)).toEqual({
+			keyword: "Contexte",
+			steps: [rStep],
+		});
 	});
 });

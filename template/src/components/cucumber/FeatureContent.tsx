@@ -7,6 +7,7 @@ import {
 	createSignal,
 	Show,
 } from "solid-js";
+import { inlineBackgroundAtom } from "@/atoms/rail";
 import { searchSelectionAtom } from "@/atoms/search";
 import { FeatureHeader } from "@/components/cucumber/FeatureHeader";
 import { FeatureRail } from "@/components/cucumber/FeatureRail";
@@ -16,6 +17,7 @@ import { StepList } from "@/components/cucumber/StepList";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { nextCollapseAll, toggleIndex } from "@/functions/activeScenario";
 import type { ExampleRowKey } from "@/functions/examples";
+import { resolveBackground } from "@/functions/feature";
 import type { Feature, Rule } from "@/schemas/data";
 import type { FeaturePath } from "@/types/navigation";
 
@@ -33,9 +35,12 @@ type FeatureContentProps = {
 };
 
 export const FeatureContent: Component<FeatureContentProps> = (props) => {
+	const inlineBackground = useSelector(inlineBackgroundAtom);
 	const subject = createMemo(() => props.rule ?? props.feature);
 	const scenarios = createMemo(() => subject().scenarios ?? []);
-	const background = createMemo(() => subject().background);
+	const background = createMemo(() =>
+		resolveBackground(props.feature, props.rule),
+	);
 
 	// Collapsed scenario indexes; everything starts expanded and nothing is persisted.
 	const [collapsed, setCollapsed] = createSignal<ReadonlySet<number>>(
@@ -89,7 +94,7 @@ export const FeatureContent: Component<FeatureContentProps> = (props) => {
 				<div class="h-px bg-border" />
 
 				{/* Background */}
-				<Show when={background()}>
+				<Show when={!inlineBackground() && background()}>
 					{(background) => (
 						<section class="flex flex-col gap-3">
 							<SectionHeader icon={BookOpen} label="Background" />
@@ -109,6 +114,7 @@ export const FeatureContent: Component<FeatureContentProps> = (props) => {
 				<Show when={!hasRules() || scenarios().length > 0}>
 					<ScenariosSection
 						scenarios={scenarios()}
+						background={inlineBackground() ? background() : undefined}
 						collapsed={collapsed()}
 						onToggle={(index) => setCollapsed(toggleIndex(collapsed(), index))}
 						onToggleAll={() =>

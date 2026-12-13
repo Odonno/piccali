@@ -1,3 +1,4 @@
+import { BookOpen } from "@lucide/solid";
 import { useSelector } from "@tanstack/solid-store";
 import {
 	type Component,
@@ -15,10 +16,12 @@ import { MarkdownContent } from "@/components/shared/MarkdownContent";
 import { type ExampleRowKey, resolveExampleVars } from "@/functions/examples";
 import { isScenarioOutline } from "@/functions/scenario";
 import { cn } from "@/lib/utils";
-import type { Scenario } from "@/schemas/data";
+import type { Background, Scenario } from "@/schemas/data";
 
 type ScenarioCardProps = {
 	scenario: Scenario;
+	/** Effective background to inline before this scenario's own steps, when enabled. */
+	background?: Background;
 	/** 0-based position in the page's scenario list; shown as `01`, `02`, … */
 	index: number;
 	active: boolean;
@@ -108,6 +111,7 @@ export const ScenarioCard: Component<ScenarioCardProps> = (props) => {
 		>
 			<ScenarioHead
 				scenario={props.scenario}
+				backgroundStepCount={props.background?.steps.length ?? 0}
 				index={props.index}
 				collapsed={props.collapsed}
 				onToggle={props.onToggle}
@@ -134,8 +138,32 @@ export const ScenarioCard: Component<ScenarioCardProps> = (props) => {
 					)}
 				</Show>
 
-				<Show when={stepCount() > 0}>
-					<StepList steps={props.scenario.steps} vars={exampleVars()} />
+				<Show when={props.background || stepCount() > 0}>
+					<div class="flex flex-col">
+						<Show when={props.background}>
+							{(bg) => (
+								<div class="flex flex-col gap-1">
+									<div class="flex items-center gap-2 pt-0.5 pb-1">
+										<BookOpen class="size-[11px] shrink-0 text-muted-foreground/70" />
+										<span class="font-mono text-[10px] font-bold tracking-[0.6px] text-muted-foreground uppercase">
+											{bg().keyword.trim()}
+										</span>
+									</div>
+									<StepList steps={bg().steps} />
+									<Show when={stepCount() > 0}>
+										<div
+											aria-hidden="true"
+											class="mt-2.5 mb-2 h-[2px] w-full bg-[radial-gradient(circle,var(--muted-foreground)_0.85px,transparent_0.85px)] bg-[length:8px_2px] opacity-50"
+										/>
+									</Show>
+								</div>
+							)}
+						</Show>
+
+						<Show when={stepCount() > 0}>
+							<StepList steps={props.scenario.steps} vars={exampleVars()} />
+						</Show>
+					</div>
 				</Show>
 
 				<ExamplesTable

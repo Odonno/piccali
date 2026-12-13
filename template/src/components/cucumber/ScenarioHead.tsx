@@ -9,6 +9,8 @@ import type { Scenario } from "@/schemas/data";
 
 type ScenarioHeadProps = {
 	scenario: Scenario;
+	/** Extra inlined background steps included in the displayed step count. */
+	backgroundStepCount?: number;
 	/** 0-based position in the page's scenario list; shown as `01`, `02`, … */
 	index: number;
 	collapsed: boolean;
@@ -22,7 +24,8 @@ type ScenarioHeadProps = {
 /** Head row: the title button spans index, type and title; selecting a collapsed card expands it (see `onSelect`). */
 export const ScenarioHead: Component<ScenarioHeadProps> = (props) => {
 	const isOutline = () => isScenarioOutline(props.scenario);
-	const stepCount = () => props.scenario.steps.length;
+	const stepCount = () =>
+		props.scenario.steps.length + (props.backgroundStepCount ?? 0);
 
 	return (
 		<div class="flex flex-wrap items-center gap-2.5 border-b border-border bg-background/40 px-4 py-2.5 transition-colors hover:bg-accent/50">
