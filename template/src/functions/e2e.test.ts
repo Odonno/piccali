@@ -1,4 +1,5 @@
-import { describe, expect, test } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
+import { formatDate } from "@/functions/date";
 import type { FolderNode } from "@/schemas/data";
 import type {
 	E2eReportRun,
@@ -142,12 +143,15 @@ describe("errorOf", () => {
 });
 
 describe("runLabel", () => {
+	afterEach(() => vi.useRealTimers());
+
 	test("joins the run id and how long ago it started; the date without a run id", () => {
 		const at = new Date("2026-12-05T21:04:03Z");
-		expect(runLabel("#482", at)).toMatch(
-			/^#482 · (just now|\d+[mhd] ago|\w{3} \d+, \d{4})$/,
-		);
-		expect(runLabel(undefined, at)).not.toContain("#");
+		vi.useFakeTimers();
+		vi.setSystemTime(new Date("2026-12-05T22:04:03Z"));
+
+		expect(runLabel("#482", at)).toBe("#482 · 1h ago");
+		expect(runLabel(undefined, at)).toBe(formatDate(at));
 	});
 });
 
