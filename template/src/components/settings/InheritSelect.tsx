@@ -1,5 +1,4 @@
-import type { Component } from "solid-js";
-import { For, Show } from "solid-js";
+import { type Component, For, Show } from "solid-js";
 import {
 	INHERIT_GROUPS,
 	themeItemLabel,
@@ -13,10 +12,13 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
-import { THEME_COLORS_MAP, useTheme } from "@/context/ThemeProvider";
+import {
+	THEME_COLORS_MAP,
+	THEME_LABELS,
+	useTheme,
+} from "@/context/ThemeProvider";
 import type { AppTheme } from "@/types/themes";
 
-/** Where the custom theme starts from; picking one copies its colors into the custom theme. */
 export const InheritSelect: Component = () => {
 	const { customTheme, setCustomTheme } = useTheme();
 
@@ -35,8 +37,11 @@ export const InheritSelect: Component = () => {
 
 	return (
 		<div class="flex flex-col gap-2">
-			<label for="inherit-select" class="text-xs font-medium text-foreground">
-				Inherit colors from
+			<label
+				for="inherit-select"
+				class="font-mono text-[11px] font-semibold tracking-[0.5px] text-muted-foreground uppercase"
+			>
+				Inherit from
 			</label>
 			<Select<AppTheme>
 				value={customTheme().inheritFrom ?? "dark"}
@@ -44,9 +49,9 @@ export const InheritSelect: Component = () => {
 				items={items}
 				itemToLabel={themeItemLabel}
 			>
-				<SelectTrigger id="inherit-select" class="w-full h-8 text-xs">
+				<SelectTrigger id="inherit-select" class="w-full">
 					<SelectValue>
-						{(state) => themeItemLabel(state.value as AppTheme)}
+						{(state) => THEME_LABELS[state.value as AppTheme]}
 					</SelectValue>
 				</SelectTrigger>
 				<SelectContent>

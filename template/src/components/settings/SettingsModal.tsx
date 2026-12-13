@@ -1,4 +1,4 @@
-import { Palette } from "@lucide/solid";
+import { Palette, X } from "@lucide/solid";
 import { Show } from "solid-js";
 import { ColorPaletteViewer } from "@/components/settings/ColorPaletteViewer";
 import { InheritSelect } from "@/components/settings/InheritSelect";
@@ -6,6 +6,7 @@ import { ThemeSelect } from "@/components/settings/ThemeSelect";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
+	DialogClose,
 	DialogContent,
 	DialogDescription,
 	DialogHeader,
@@ -23,37 +24,50 @@ export function SettingsModal(props: SettingsModalProps) {
 
 	return (
 		<Dialog open={props.open} onOpenChange={props.onOpenChange}>
-			<DialogContent class="sm:max-w-lg w-full">
-				<DialogHeader>
-					<DialogTitle class="flex items-center gap-2 text-sm font-semibold">
-						<Palette class="size-4 text-primary" />
-						Settings
-					</DialogTitle>
-					<DialogDescription>
-						Customize the appearance of the viewer.
-					</DialogDescription>
+			<DialogContent
+				showCloseButton={false}
+				class="flex w-full flex-col gap-5 p-7 sm:max-w-[400px]"
+			>
+				<DialogHeader class="flex-row items-center gap-2.5">
+					<Palette class="size-4 shrink-0 text-primary" />
+					<div class="flex min-w-0 flex-1 flex-col gap-0.5">
+						<DialogTitle class="text-[17px] leading-tight font-semibold text-foreground">
+							Settings
+						</DialogTitle>
+						<DialogDescription class="text-xs text-muted-foreground">
+							Customize the appearance of the viewer.
+						</DialogDescription>
+					</div>
+					<DialogClose
+						render={(partProps) => (
+							<Button
+								{...partProps}
+								variant="ghost"
+								size="icon-xs"
+								class="size-[26px] shrink-0 text-muted-foreground hover:text-foreground"
+							>
+								<X class="size-[15px]" />
+								<span class="sr-only">Close</span>
+							</Button>
+						)}
+					/>
 				</DialogHeader>
 
-				<div class="flex flex-col gap-4 pt-1">
-					<ThemeSelect />
+				<ThemeSelect />
 
-					{/* Inherit from (only for custom) */}
-					<Show when={theme() === "custom"}>
-						<InheritSelect />
-					</Show>
+				<Show when={theme() === "custom"}>
+					<InheritSelect />
+				</Show>
 
-					<ColorPaletteViewer />
+				<ColorPaletteViewer />
 
-					{/* Footer close */}
-					<div class="flex justify-end pt-1">
-						<Button
-							variant="outline"
-							size="sm"
-							onClick={() => props.onOpenChange(false)}
-						>
-							Close
-						</Button>
-					</div>
+				<div class="flex justify-end">
+					<Button
+						onClick={() => props.onOpenChange(false)}
+						class="h-auto px-5 py-[9px] text-[13px] font-semibold"
+					>
+						Done
+					</Button>
 				</div>
 			</DialogContent>
 		</Dialog>

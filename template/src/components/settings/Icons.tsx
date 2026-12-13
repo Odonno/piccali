@@ -1,9 +1,17 @@
 import { Monitor, Moon, Palette, Sun } from "@lucide/solid";
 import type { Component } from "solid-js";
+import type { AppTheme } from "@/types/themes";
 
-export const THEME_ICONS: Record<string, Component<{ class?: string }>> = {
+const BASE_THEME_ICONS: Partial<
+	Record<AppTheme, Component<{ class?: string }>>
+> = {
 	system: Monitor,
 	light: Sun,
 	dark: Moon,
-	custom: Palette,
 };
+
+export const getThemeIcon = (theme: AppTheme): Component<{ class?: string }> =>
+	BASE_THEME_ICONS[theme] ?? Palette;
+
+export const isPaletteIcon = (theme: AppTheme): boolean =>
+	!(theme in BASE_THEME_ICONS);

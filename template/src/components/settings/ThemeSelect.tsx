@@ -1,7 +1,6 @@
 import { Dynamic } from "@solidjs/web";
-import type { Component } from "solid-js";
-import { For, Show } from "solid-js";
-import { THEME_ICONS } from "@/components/settings/Icons";
+import { type Component, For, Show } from "solid-js";
+import { getThemeIcon, isPaletteIcon } from "@/components/settings/Icons";
 import {
 	THEME_GROUPS,
 	themeItemLabel,
@@ -17,9 +16,9 @@ import {
 } from "@/components/ui/select";
 import { THEME_LABELS, useTheme } from "@/context/ThemeProvider";
 import { getSystemLabel } from "@/functions/colors";
+import { cn } from "@/lib/utils";
 import type { AppTheme } from "@/types/themes";
 
-/** The theme picker: base, Catppuccin, Nightfall and custom themes in grouped sections. */
 export const ThemeSelect: Component = () => {
 	const { theme, setTheme } = useTheme();
 	const systemLabel = getSystemLabel();
@@ -33,7 +32,10 @@ export const ThemeSelect: Component = () => {
 
 	return (
 		<div class="flex flex-col gap-2">
-			<label for="theme-select" class="text-xs font-medium text-foreground">
+			<label
+				for="theme-select"
+				class="font-mono text-[11px] font-semibold tracking-[0.5px] text-muted-foreground uppercase"
+			>
 				Theme
 			</label>
 			<Select<AppTheme>
@@ -42,19 +44,27 @@ export const ThemeSelect: Component = () => {
 				items={items}
 				itemToLabel={itemLabel}
 			>
-				<SelectTrigger id="theme-select" class="w-full h-8 text-xs">
+				<SelectTrigger id="theme-select" class="w-full">
 					<SelectValue>
-						{(state) => (
-							<span class="flex items-center gap-2">
-								<Dynamic
-									component={THEME_ICONS[state.value as AppTheme]}
-									class="size-3.5"
-								/>
-								{state.value === "system"
-									? systemLabel
-									: THEME_LABELS[state.value as AppTheme]}
-							</span>
-						)}
+						{(state) => {
+							const current = () => state.value as AppTheme;
+							return (
+								<span class="flex items-center gap-2">
+									<Dynamic
+										component={getThemeIcon(current())}
+										class={cn(
+											"size-3.5 shrink-0",
+											isPaletteIcon(current())
+												? "text-primary"
+												: "text-muted-foreground",
+										)}
+									/>
+									{current() === "system"
+										? systemLabel
+										: THEME_LABELS[current()]}
+								</span>
+							);
+						}}
 					</SelectValue>
 				</SelectTrigger>
 				<SelectContent>
@@ -69,8 +79,13 @@ export const ThemeSelect: Component = () => {
 										<SelectItem value={value}>
 											<span class="flex items-center gap-2">
 												<Dynamic
-													component={THEME_ICONS[value]}
-													class="size-3.5"
+													component={getThemeIcon(value)}
+													class={cn(
+														"size-3.5 shrink-0",
+														isPaletteIcon(value)
+															? "text-primary"
+															: "text-muted-foreground",
+													)}
 												/>
 												{itemLabel(value)}
 											</span>
