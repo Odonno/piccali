@@ -7,6 +7,13 @@
       "source": "anthropics/skills",
       "sourceType": "github"
     },
+    "shieldcn-badges": {
+      "commit": "57feb8695c29d4dd3a43c8ad75909029661d0c2d",
+      "computedHash": "c421a80f3ff6d736264d927d40e4c5d3384aab5e6681ba2da663cb34daef71dd",
+      "skillPath": "skills/shieldcn-badges/SKILL.md",
+      "source": "jal-co/shieldcn",
+      "sourceType": "github"
+    },
     "solid-2.0": {
       "commit": "be3ef375478b76394242fd6738323c27a9f5d963",
       "computedHash": "78419b4ce9dc2c12163c825ca532a05887cc8ddc2ca9a40cad3381828d64d0d4",
