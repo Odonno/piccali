@@ -1,9 +1,6 @@
-<div align="center">
-  <img src="images/logo.svg" alt="Piccali logo" width="64" />
-
-# Piccali
-
-</div>
+<p align="center">
+  <img alt="header" src="https://shieldcn.dev/header/gradient.svg?title=Piccali&amp;subtitle=Living+documentation+from+gherkin+files&amp;mode=dark" />
+</p>
 
 <p align="center">
   <a href="https://github.com/Odonno/piccali/actions"><img alt="CI status" src="https://shieldcn.dev/github/ci/Odonno/piccali.svg?workflow=ci.yml&branch=main&variant=secondary" /></a>
