@@ -5,14 +5,21 @@
 
 </div>
 
-[![CI](https://img.shields.io/github/actions/workflow/status/Odonno/piccali/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Odonno/piccali/actions)
-[![crates.io](https://img.shields.io/crates/v/piccali-cli?style=flat-square)](https://crates.io/crates/piccali-cli)
-[![Rust](https://img.shields.io/badge/rust-2024_edition-orange?style=flat-square&logo=rust)](https://www.rust-lang.org/)
-[![Solid](https://img.shields.io/badge/solid-2-2C4F7C?style=flat-square&logo=solid&logoColor=white)](https://solidjs.com/)
-[![TanStack Router](https://img.shields.io/badge/TanStack_Router-v1-FF4154?style=flat-square)](https://tanstack.com/router)
-[![Biome](https://img.shields.io/badge/biome-2-60A5FA?style=flat-square&logo=biome&logoColor=white)](https://biomejs.dev/)
-[![Gherkin](https://img.shields.io/badge/gherkin-.feature-23D96C?style=flat-square)](https://cucumber.io/docs/gherkin/)
-[![License](https://img.shields.io/github/license/Odonno/piccali?style=flat-square)](./LICENSE)
+<p align="center">
+  <a href="https://github.com/Odonno/piccali/actions"><img alt="CI status" src="https://shieldcn.dev/github/ci/Odonno/piccali.svg?workflow=ci.yml&branch=main&variant=secondary" /></a>
+  <a href="https://crates.io/crates/piccali-cli"><img alt="crates.io version" src="https://shieldcn.dev/crates/piccali-cli.svg?variant=secondary" /></a>
+  <a href="https://github.com/Odonno/piccali/stargazers"><img alt="GitHub stars" src="https://shieldcn.dev/github/stars/Odonno/piccali.svg?variant=secondary" /></a>
+  <a href="./LICENSE"><img alt="License" src="https://shieldcn.dev/github/license/Odonno/piccali.svg?variant=secondary" /></a>
+  <a href="https://github.com/Odonno/piccali/commits/main"><img alt="Last commit" src="https://shieldcn.dev/github/last-commit/Odonno/piccali.svg?variant=secondary" /></a>
+</p>
+
+<p align="center">
+  <a href="https://www.rust-lang.org/"><img alt="Rust 2024 edition" src="https://shieldcn.dev/badge/rust-2024-f74c00.svg?logo=rust&logoColor=ffffff" /></a>
+  <a href="https://bun.sh/"><img alt="Bun 1.3" src="https://shieldcn.dev/badge/bun-1.3-F59E0B.svg?logo=bun&logoColor=ffffff" /></a>
+  <a href="https://solidjs.com/"><img alt="Solid 2" src="https://shieldcn.dev/badge/solid-2-2C4F7C.svg?logo=solid&logoColor=ffffff" /></a>
+  <a href="https://biomejs.dev/"><img alt="Biome 2" src="https://shieldcn.dev/badge/biome-2-60A5FA.svg?logo=biome&logoColor=ffffff" /></a>
+  <a href="https://cucumber.io/docs/gherkin/"><img alt="Gherkin" src="https://shieldcn.dev/badge/gherkin-23D96C.svg?logo=cucumber&logoColor=ffffff" /></a>
+</p>
 
 **Piccali** turns your Gherkin `.feature` files into living documentation — either as a static JSON/HTML artifact or as a locally-served interactive viewer you can open in any browser.
 
